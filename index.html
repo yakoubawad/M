@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #000, #300030);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* login فقط */
+    #loginPage {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    input {
+      padding: 15px;
+      border-radius: 30px;
+      border: 2px solid pink;
+      background: none;
+      color: white;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    button {
+      padding: 12px 30px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, pink, purple);
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* الموقع */
+    #mainSite {
+      display: none;
+    }
+
+    /* taskbar */
+    header {
+      display: flex;
+      justify-content: space-around;
+      background: black;
+      padding: 15px;
+      border-bottom: 2px solid pink;
+    }
+
+    header div {
+      cursor: pointer;
+    }
+
+    header div:hover {
+      color: pink;
+    }
+
+    /* الصفحات */
+    .page {
+      display: none;
+      padding: 20px;
+      animation: fade 0.4s;
+    }
+
+    .active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* الاسم */
+    .love {
+      font-size: 40px;
+      color: pink;
+      margin-top: 20px;
+    }
+
+    /* الصورة الرئيسية */
+    .mainPhoto {
+      width: 220px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px pink;
+    }
+
+    /* صور */
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin: 10px;
+      box-shadow: 0 0 15px pink;
+    }
+
+    /* frame border */
+    .frame {
+      width: 80%;
+      margin: auto;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(45deg, #ff00ff, #8000ff);
+      box-shadow: 0 0 25px pink;
+    }
+
+    .inside {
+      background: black;
+      padding: 20px;
+      border-radius: 20px;
+      font-size: 30px;
+      color: deeppink;
+    }
+
+    /* ===== الهدية ===== */
+
+    .gift {
+      font-size: 100px;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+
+    .gift:hover {
+      transform: scale(1.2);
+    }
+
+    .giftMessage {
+      display: none;
+      font-size: 30px;
+      color: #ff4d6d;
+    }
+
+    /* ===== القلوب ===== */
+
+    .heart {
+
+      position: fixed;
+
+      top: -20px;
+
+      font-size: 30px;
+
+      animation: fall linear forwards;
+
+      z-index: 9999;
+
+      pointer-events: none;
+
+    }
+
+    @keyframes fall {
+
+      to {
+
+        transform: translateY(100vh);
+
+        opacity: 0;
+
+      }
+
+    }
+  </style>
+</head>
+
+<script>
+	const loveForm = document.getElementById("loveForm");
+	
+	loveForm.addEventListener("submit", async function(e) {
+		e.preventDefault();
+		
+		const data = new FormData(loveForm);
+		
+		await fetch(loveForm.action, {
+			method: "POST",
+			body: data,
+			headers: { 'Accept': 'application/json' }
+		});
+		
+		loveForm.reset();
+		alert("اترسلت ❤️");
+	});
+</script>
+
+<body>
+
+  <!-- login -->
+  <div id="loginPage">
+
+    <h1>❤️ M E R N A ❤️</h1>
+
+    <input type="password" id="pass" placeholder="password">
+
+    <button onclick="login()">❤️ Enter ❤️</button>
+
+  </div>
+  <style>
+    h1 {
+      font-size: 40px;
+      font-family: fantasy;
+      color: pink;
+    }
+  </style>
+
+  <!-- الموقع -->
+  <div id="mainSite">
+
+    <header>
+
+      <div onclick="openPage('home')">Home</div>
+
+      <div onclick="openPage('memory')">P-M-M</div>
+
+      <div onclick="openPage('poem')">poem</div>
+
+      <div onclick="openPage('eid')">eid</div>
+
+      <div onclick="openPage('yoyo')">yoyo</div>
+
+    </header>
+
+
+    <!-- الرئيسية -->
+    <div id="home" class="page active">
+
+      <div class="love">YOYO ❤️ MARMONA </div>
+
+      <img style="width:30%" id="ee" src="m.jpeg">
+
+      <style>
+        #ee {
+          animation: beat 2s infinite;
+        }
+
+        @keyframes beat {
+          50% {
+            transform: scale(1.1);
+          }
+        }
+      </style>
+
+      <h2>ميرنا… حبيت أعمل الموقع ده مخصوص ليكي ❤️</h2>
+
+      <h2>علشان اعرفك انك مهمة عندي و اني بحبك اوي اوي و عايزك معايا و خصوصا في المستقبل❤️</h2>
+
+      <audio controls>
+        <source src="flVDgPvcMew.mp3">
+      </audio>
+
+    </div>
+
+
+    <!-- الصور -->
+    <div id="memory" class="page">
+
+
+      <img style="width:30%" src="mm.jpeg">
+      <img style="width:30%" src="mmmmm.jpeg">
+      <br> <br>
+      <img style="width:30%" src="mmmm.jpeg">
+
+      <img style="width: 30%;" src="mmm.jpeg">
+
+    </div>
+
+
+    <!-- القصيدة -->
+    <div id="poem" class="page">
+
+      <div class="frame">
+
+        <div class="inside">
+
+          ميرنا يا نور يا نور قلبي اذا اظلم الزمان ❤️<br>
+          يا اجمل حلم سكن الوجدان ❤️<br><br>
+
+          احبك حبا لا يعرفه نهاية ❤️<br>
+          يا اجمل انسانة بين كل انسان ❤️<br><br>
+
+          وجودك حياة و روح و امان ❤️<br>
+          يا ميرنا يا نبض كل القلب ❤️<br><br>
+
+          انت الزهرة التي تزين ايامي ❤️<br>
+          و معك كل لحظة تصبح الاحلى ❤️<br><br>
+
+          <p style="font-family:cursive;color:rgba(120, 4, 84, 0.797);">
+            I Love You
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- eid -->
+    <div id="eid" class="page">
+
+      <div class="frame">
+
+        <div class="inside">
+
+          كل سنه و انتي طيبه يا احلى مرمونة في الدنيا ❤️<br><br>
+          <br>
+          و يا رب يخليكي ليا
+          و نبقى مع بعض دايما ❤️
+
+        </div>
+
+      </div>
+
+    </div>
+    <style>
+      .inside {
+        font-size: 30px;
+        color: deeppink;
+      }
+    </style>
+
+
+
+
+    <!-- yoyo -->
+    <div id="yoyo" class="page">
+      
+      <div class="frame">
+
+        <div class="inside">
+
+          <div class="gift" onclick="openGift()">🎁</div>
+
+  
+
+          <div class="giftMessage" id="msg">
+            ❤️ ميرنا ❤️
+            <br>
+            ❤️ انتي اجمل هديه ❤️
+            <br>
+            انتي اجمل هديه في حياتي ❤️
+            ❤️ انا محظوظ جدا انك في حيات
+            <br>
+            <br>
+            <br>
+
+            <hr>
+            😂😊 معلش لازم هتلزقي بقا
+            <form      name="m"     id="loveForm"  action="https://formspree.io/f/xpqjnybw"    method="post"    >
+              <label for="t" class="l"> قوليلي بقا .... انا بالنسبالك ايه و بتحبيني قد ايه و نفسك تعملي ايه معايا او
+                اعملك ايه و اخر حاجة انت عايزاني ابقا
+                معاكي او بمعنى اصح مش متضايقة من وجودي </label>
+              <br>
+              <input class="k" id="t" type="text" name="answer" required  >
+              <style>
+                .k {
+                  width: 90%;
+                  height: inherit;
+                  height: 50px;
+
+                }
+
+                .l {
+                  font-size: 30px;
+                  font-family: cursive;
+                  color: rgba(118, 4, 80, 0.833);
+              </style>
+              <br>
+              <br>
+              <input type="submit" value=" ❤️ دوسي هنا يروحي ❤️ ">
+
+            </form>
+            <br>
+            <br>
+
+            <audio controls>
+              <source src="Vk-CFVaPU0o.mp3">
+
+            </audio>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* login */
+
+    function login() {
+
+      var p = document.getElementById("pass").value;
+
+      if (p == "يبت") {
+
+        loginPage.style.display = "none";
+
+        mainSite.style.display = "block";
+
+        /* تشغيل القلوب */
+
+        startHearts();
+
+      }
+
+      else {
+
+        alert("الباسورد غلط");
+
+      }
+
+    }
+
+
+    /* القلوب */
+
+    function startHearts() {
+
+      setInterval(function () {
+
+        var heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * 100 + "%";
+
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function () {
+
+          heart.remove();
+
+        }, 5000);
+
+      }, 300);
+
+    }
+
+
+    /* الصفحات */
+
+    function openPage(id) {
+
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+      document.getElementById(id).classList.add("active");
+
+    }
+
+
+    /* الهدية */
+
+    function openGift() {
+
+      document.querySelector(".gift").innerHTML = "🎉";
+
+      document.getElementById("msg").style.display = "block";
+
+    }
+
+  </script>
+
+</body>
+
+</html>
